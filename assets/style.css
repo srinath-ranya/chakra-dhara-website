@@ -24,8 +24,8 @@ img{height:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 .spectrum{display:none}
 
-/* squared drawing paper behind every section */
-main section{background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:28px 28px}
+/* plain section background (squared drawing paper turned off) */
+main section{background-image:none}
 
 /* header */
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
