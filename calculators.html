@@ -27,7 +27,7 @@
   </div>
 </header>
 <main>
-<section class="pagehead"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Calculators</div><h1>What would it save you?</h1><p class="lede">Four calculators for savings and emissions. The numbers already filled in are examples, not our results. Change them to your own.</p></div></section>
+<section class="hero"><div class="wrap"><h1>What would it save you?</h1><p class="lede">The numbers filled in are examples, not our results. Use your own.</p></div></section>
 <section>
   <div class="wrap">
     <nav class="jump" aria-label="Calculators on this page"><a href="#lab">Lab savings</a><a href="#ai">AI running cost</a><a href="#batch">Batch quality</a><a href="#labco2">Lab emissions</a></nav>
@@ -44,7 +44,7 @@
 </form><form class="calc card" id="ai" data-calc="ai" onsubmit="return false" aria-labelledby="ai-t">
   <span class="tag t-green">Savings</span>
   <h3 id="ai-t">AI running cost</h3>
-  <p>Running open-source models on your own computers, compared with paying a cloud AI service by use.</p>
+  <p>Open-source models on your own computers, against a pay-per-use cloud service.</p>
   <div class="fields"><label class="fld"><span>AI requests per month</span><span class="inp"><input type="number" name="q" value="20000" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Tokens per request (prompt and answer)</span><span class="inp"><input type="number" name="t" value="3000" min="0" step="1" inputmode="decimal"><em>tokens</em></span></label><label class="fld"><span>Cloud price per million tokens</span><span class="inp"><input type="number" name="p" value="250" min="0" step="any" inputmode="decimal"><em>₹</em></span><small>Check your provider's price</small></label><label class="fld"><span>Your own computer, purchase price</span><span class="inp"><input type="number" name="hw" value="600000" min="0" step="any" inputmode="decimal"><em>₹</em></span></label><label class="fld"><span>Years you will use it</span><span class="inp"><input type="number" name="yrs" value="4" min="0" step="any" inputmode="decimal"><em>years</em></span></label><label class="fld"><span>Power it draws while working</span><span class="inp"><input type="number" name="kw" value="0.6" min="0" step="any" inputmode="decimal"><em>kW</em></span></label><label class="fld"><span>Hours it works per month</span><span class="inp"><input type="number" name="hrs" value="300" min="0" step="any" inputmode="decimal"><em>hours</em></span></label><label class="fld"><span>Electricity price</span><span class="inp"><input type="number" name="tariff" value="9" min="0" step="any" inputmode="decimal"><em>₹ per kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
   <dl class="results" aria-live="polite"><div class="res"><dt>Cloud service per month</dt><dd data-out="cloud">–</dd></div><div class="res"><dt>Your own computer per month</dt><dd data-out="local">–</dd></div><div class="res"><dt>Difference per year</dt><dd data-out="diff">–</dd></div><div class="res"><dt>CO₂ from running it yourself, per year</dt><dd data-out="co2">–</dd></div></dl>
   
@@ -52,7 +52,7 @@
 </form><form class="calc card" id="batch" data-calc="batch" onsubmit="return false" aria-labelledby="batch-t">
   <span class="tag t-green">Savings</span>
   <h3 id="batch-t">Batch quality</h3>
-  <p>What it is worth when fewer production batches fail their quality checks.</p>
+  <p>What fewer failed batches are worth.</p>
   <div class="fields"><label class="fld"><span>Batches per month</span><span class="inp"><input type="number" name="b" value="30" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Cost of one batch</span><span class="inp"><input type="number" name="c" value="50000" min="0" step="any" inputmode="decimal"><em>₹</em></span></label><label class="fld"><span>Batches failing today</span><span class="inp"><input type="number" name="f1" value="12" min="0" step="any" inputmode="decimal"><em>%</em></span></label><label class="fld"><span>Batches failing with AI help</span><span class="inp"><input type="number" name="f2" value="6" min="0" step="any" inputmode="decimal"><em>%</em></span><small>Your target</small></label><label class="fld"><span>Energy for one batch</span><span class="inp"><input type="number" name="e" value="150" min="0" step="any" inputmode="decimal"><em>kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
   <dl class="results" aria-live="polite"><div class="res"><dt>Failed batches avoided per year</dt><dd data-out="saved">–</dd></div><div class="res"><dt>Saved per year</dt><dd data-out="rupees">–</dd></div><div class="res"><dt>CO₂ avoided per year</dt><dd data-out="co2">–</dd></div></dl>
   
@@ -68,7 +68,7 @@
     <div class="grid g2 calcs"><form class="calc card" id="labco2" data-calc="labco2" onsubmit="return false" aria-labelledby="labco2-t">
   <span class="tag t-teal">Emissions</span>
   <h3 id="labco2-t">Lab emissions avoided</h3>
-  <p>Every experiment you skip also saves the energy it would have used.</p>
+  <p>Every skipped experiment saves its energy.</p>
   <div class="fields"><label class="fld"><span>Experiments per month</span><span class="inp"><input type="number" name="n" value="40" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Share of experiments you could skip</span><span class="inp"><input type="number" name="skip" value="25" min="0" step="any" inputmode="decimal"><em>%</em></span><small>Your estimate</small></label><label class="fld"><span>Energy for one experiment (furnaces, instruments, fume hoods)</span><span class="inp"><input type="number" name="k" value="20" min="0" step="any" inputmode="decimal"><em>kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
   <dl class="results" aria-live="polite"><div class="res"><dt>Energy saved per year</dt><dd data-out="kwh">–</dd></div><div class="res"><dt>CO₂ avoided per year</dt><dd data-out="co2">–</dd></div></dl>
   
@@ -84,7 +84,7 @@
     <h2>Sources</h2>
     <ul class="clean">
       <li><b>India grid emissions, 0.727 kg CO₂ per kWh.</b> Weighted average for 2023-24, adjusted for renewable energy, from the Central Electricity Authority's CO₂ Baseline Database, version 20.0, as reported by <a href="https://www.saurenergy.com/solar-energy-news/ceas-co2-baseline-database-impact-of-re-on-indian-grid-emissions-intensity">Saur Energy</a>.</li>
-      <li><b>Every other figure</b> is an example to show how the calculator works. Put in your own.</li>
+      <li><b>Every other figure</b> is an example. Use your own.</li>
     </ul>
   </div>
 </section>
@@ -93,7 +93,7 @@
   <div class="wrap">
     <p class="eyebrow">Get in touch</p>
     <h2>Talk to us about your numbers</h2>
-    <p class="intro">Labs, investors and industry partners: we can go through these numbers with you.</p>
+    <p class="intro">We can go through these numbers with you.</p>
     <div class="btns"><a class="btn primary" href="mailto:srinath.ranya@chakradhara.com">Talk to us</a></div>
   </div>
 </section>

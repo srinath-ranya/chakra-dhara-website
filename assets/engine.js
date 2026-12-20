@@ -669,6 +669,55 @@ function Flow(d,seed,pal){
     else if(ty===2){ctx.strokeStyle=rgba(GOLD,a);ctx.lineWidth=1.2*u;ctx.beginPath();for(k=0;k<=24;k++){var xx=px+pw*k/24,pk=Math.exp(-Math.pow((k-6-seedK%3),2)/2)+0.7*Math.exp(-Math.pow((k-15),2)/1.5)+0.4*Math.exp(-Math.pow((k-20),2)/1);var y2=y+h*(0.82-0.6*pk);if(k)ctx.lineTo(xx,y2);else ctx.moveTo(xx,y2);}ctx.stroke();}
     else{for(var gx=0;gx<6;gx++)for(var gy=0;gy<4;gy++){var v=(Math.sin(seedK*3.3+gx*1.7+gy*2.9)+1)/2;ctx.fillStyle=rgba(LEAF,(0.15+0.7*v)*a);ctx.fillRect(px+gx*pw/6,y+h*0.15+gy*h*0.18,pw/6-1*u,h*0.16);}}}
   function arrow(ctx,x,y,dx,dy,s,col){var l=Math.hypot(dx,dy);dx/=l;dy/=l;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x+dx*s,y+dy*s);ctx.lineTo(x-dx*s-dy*s*0.8,y-dy*s+dx*s*0.8);ctx.lineTo(x-dx*s+dy*s*0.8,y-dy*s-dx*s*0.8);ctx.closePath();ctx.fill();}
+  function txt(ctx,str,x,y,sz,col,a,al){ctx.font="500 "+sz.toFixed(1)+"px 'IBM Plex Mono', ui-monospace, Menlo, monospace";ctx.textAlign=al||"left";ctx.textBaseline="middle";ctx.fillStyle=rgba(col,a);ctx.fillText(str,x,y);}
+  function eb(ctx,str,x,y,sz,col,a,show,al){if(!show)return;if("letterSpacing" in ctx)ctx.letterSpacing=(sz*0.08).toFixed(1)+"px";txt(ctx,str.toUpperCase(),x,y,sz,col,a,al);if("letterSpacing" in ctx)ctx.letterSpacing="0px";}
+  function frame(ctx,x0,y0,x1,y1,u,rad){ctx.fillStyle=rgba(CREAM,0.035);ctx.strokeStyle=rgba(LINE,0.6);ctx.lineWidth=1*u;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x0,y0,x1-x0,y1-y0,rad*u);else ctx.rect(x0,y0,x1-x0,y1-y0);ctx.fill();ctx.stroke();}
+  // the AI co-scientist on a lab computer: a question, a numbered reasoning outline kept apart from its proposal, then recommended next steps
+  function cosci(ctx,x0,y0,x1,y1,t,I,u){var sy1=y1-16*u;frame(ctx,x0,y0,x1,sy1,u,8);
+    ctx.strokeStyle=rgba(LINE,0.6);ctx.lineWidth=1*u;ctx.beginPath();ctx.moveTo((x0+x1)/2,sy1);ctx.lineTo((x0+x1)/2,y1-4*u);ctx.moveTo((x0+x1)/2-16*u,y1-4*u);ctx.lineTo((x0+x1)/2+16*u,y1-4*u);ctx.stroke();
+    var pd=8*u,X=x0+pd,Wd=x1-x0-2*pd,lh=(sy1-y0-2*pd)/14,Y=function(k){return y0+pd+lh*(k+0.5);},show=(x1-x0)>110,sz=Math.min(8.6*u,lh*0.82);
+    var per=5.6/(0.8+0.6*I),ph=(t%per)/per,cyc=Math.floor(t/per),fade=ph>0.9?Math.max(0,1-(ph-0.9)/0.08):1;
+    function on(k){return Math.max(0,Math.min(1,(ph-0.03-k*0.038)/0.05))*fade;}
+    function bar(k,x,w,col,al){var g=on(k);if(g<=0)return;ctx.fillStyle=rgba(col,al*g);ctx.fillRect(x,Y(k)-1.3*u,w*Math.min(1,g*1.4),2.6*u);}
+    function label(k,str,col){var g=on(k);if(g<=0)return;if(show)txt(ctx,str,X,Y(k),sz,col,0.95*g);else{ctx.fillStyle=rgba(col,0.9*g);ctx.fillRect(X,Y(k)-1.5*u,Wd*0.35,3*u);}}
+    function wid(k,lo){return lo+(1-lo)*((Math.sin(cyc*7.3+k*3.1)+1)/2);}
+    label(0,"Question",TEAL);bar(1,X,Wd*wid(1,0.6),CREAM,0.55);
+    label(2,"Reasoning",LINE);var g0=on(3);if(g0>0){ctx.strokeStyle=rgba(LINE,0.7*g0);ctx.lineWidth=1*u;ctx.beginPath();ctx.moveTo(X+2*u,Y(3)-lh*0.4);ctx.lineTo(X+2*u,Y(5)+lh*0.4);ctx.stroke();}
+    for(var k=3;k<=5;k++){var g=on(k);if(g>0&&show)txt(ctx,String(k-2),X+7*u,Y(k),sz*0.9,LINE,0.9*g);else if(g>0){ctx.fillStyle=rgba(LINE,0.9*g);ctx.fillRect(X+6*u,Y(k)-1.2*u,2.4*u,2.4*u);}bar(k,X+(show?16:12)*u,(Wd-(show?16:12)*u)*wid(k,0.45),CREAM,0.4);}
+    var gd=on(6);if(gd>0){ctx.setLineDash&&ctx.setLineDash([3*u,3*u]);ctx.strokeStyle=rgba(LINE,0.6*gd);ctx.beginPath();ctx.moveTo(X,Y(6));ctx.lineTo(X+Wd,Y(6));ctx.stroke();ctx.setLineDash&&ctx.setLineDash([]);}
+    label(7,"Proposal",GOLD);var gp=on(8);if(gp>0){var pul=0.6+0.4*Math.sin(t*5);ctx.fillStyle=rgba(GOLD,0.08*gp);ctx.strokeStyle=rgba(GOLD,(0.55+0.4*pul)*gp);ctx.lineWidth=1.3*u;ctx.beginPath();ctx.rect(X,Y(8)-lh*0.45,Wd,lh*1.9);ctx.fill();ctx.stroke();}
+    bar(8,X+5*u,(Wd-10*u)*wid(8,0.55),GOLD,0.85);bar(9,X+5*u,(Wd-10*u)*wid(9,0.35),GOLD,0.6);
+    label(11,"Next steps",LEAF);
+    [12,13].forEach(function(k){var g=on(k);if(g<=0)return;arrow(ctx,X+3*u,Y(k),1,0,3*u,rgba(LEAF,g));bar(k,X+10*u,(Wd-10*u)*wid(k,0.4),LEAF,0.7);});
+    var o=[];for(var j=0;j<6;j++)o.push({x:x0,y:Y(1+j)});return o;}
+  // closed-loop control of a production line: batch quality against its target band, proposed settings, and an engineer's approval
+  function control(ctx,x0,y0,x1,y1,t,I,u){frame(ctx,x0,y0,x1,y1,u,4);
+    var pd=8*u,X=x0+pd,Wd=x1-x0-2*pd,lh=(y1-y0-2*pd)/14,Y=function(k){return y0+pd+lh*(k+0.5);},show=(x1-x0)>110,sz=Math.min(8.6*u,lh*0.82);
+    function label(k,str,col){if(show)txt(ctx,str,X,Y(k),sz,col,0.95);else{ctx.fillStyle=rgba(col,0.9);ctx.fillRect(X,Y(k)-1.5*u,Wd*0.35,3*u);}}
+    var per=1.15/(0.6+0.9*I),bt=t/per,n=Math.floor(bt),fr=bt-n;
+    eb(ctx,"3 Twinned",X,Y(0),sz,TEAL,0.95,show);
+    var cy0=Y(1)-lh*0.3,cy1=Y(6)+lh*0.3,cm=(cy0+cy1)/2,band=(cy1-cy0)*0.16;
+    ctx.fillStyle=rgba(TEAL,0.12);ctx.fillRect(X,cm-band,Wd,band*2);
+    ctx.strokeStyle=rgba(LINE,0.7);ctx.lineWidth=1*u;ctx.beginPath();ctx.moveTo(X,cy0);ctx.lineTo(X,cy1);ctx.lineTo(X+Wd,cy1);ctx.stroke();
+    ctx.setLineDash&&ctx.setLineDash([3*u,3*u]);ctx.strokeStyle=rgba(TEAL,0.8);ctx.beginPath();ctx.moveTo(X,cm);ctx.lineTo(X+Wd,cm);ctx.stroke();ctx.setLineDash&&ctx.setLineDash([]);
+    var NB=11,amp=(cy1-cy0)*0.46;
+    // each dot is a measured batch; the dashed line is the twin's prediction, with a tick for its error against the measurement
+    var tw=[];
+    for(var j=0;j<NB;j++){var b=n-j;if(b<0)break;var A=0.13+0.87*Math.exp(-b/9),dv=Math.sin(b*12.9898)*0.75+Math.sin(b*4.1+1.3)*0.25,yy=cm+dv*A*amp,xx=X+Wd*(1-(j+fr)/NB)-3*u;
+      if(xx<X+3*u)continue;var er=(Math.sin(b*7.77+0.4))*amp*(0.05+0.18*Math.exp(-b/12)),py=yy+er,inb=Math.abs(yy-cm)<=band,al=j===0?Math.min(1,fr*4):1;tw.push([xx,py]);
+      ctx.strokeStyle=rgba(LINE,0.55*al);ctx.lineWidth=1*u;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx,py);ctx.stroke();
+      ctx.fillStyle=rgba(inb?TEAL:GOLD,0.9*al);ctx.beginPath();ctx.arc(xx,yy,2.6*u,0,2*PI);ctx.fill();}
+    if(tw.length>1){ctx.setLineDash&&ctx.setLineDash([2*u,2*u]);ctx.strokeStyle=rgba(LEAF,0.95);ctx.lineWidth=1.3*u;ctx.beginPath();tw.forEach(function(q,k){if(k)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1]);});ctx.stroke();ctx.setLineDash&&ctx.setLineDash([]);}
+    eb(ctx,"4 Closed loop",X,Y(7),sz,GOLD,0.95,show);
+    var cyc=Math.floor(n/3),cf=((n%3)+fr)/3;
+    for(var k=0;k<3;k++){var yk=Y(8+k),p0=0.25+0.5*(Math.sin((cyc-1)*5.7+k*2.3)+1)/2,p1=0.25+0.5*(Math.sin(cyc*5.7+k*2.3)+1)/2,e=Math.min(1,cf/0.35),ee=e*e*(3-2*e),pos=p0+(p1-p0)*ee;
+      ctx.strokeStyle=rgba(LINE,0.6);ctx.lineWidth=1.4*u;ctx.beginPath();ctx.moveTo(X,yk);ctx.lineTo(X+Wd,yk);ctx.stroke();
+      ctx.fillStyle=rgba(e<1?GOLD:TEAL,0.95);ctx.beginPath();ctx.arc(X+Wd*pos,yk,3.4*u,0,2*PI);ctx.fill();}
+    var ga=cf>0.45?Math.min(1,(cf-0.45)/0.12):0,yk2=Y(12.4),r0=5.5*u;
+    ctx.strokeStyle=rgba(TEAL,0.25+0.75*ga);ctx.fillStyle=rgba(TEAL,0.15*ga);ctx.lineWidth=1.4*u;ctx.beginPath();ctx.arc(X+r0,yk2,r0,0,2*PI);ctx.fill();ctx.stroke();
+    if(ga>0){ctx.strokeStyle=rgba(TEAL,ga);ctx.beginPath();ctx.moveTo(X+r0-2.6*u,yk2+0.2*u);ctx.lineTo(X+r0-0.6*u,yk2+2.2*u);ctx.lineTo(X+r0+2.8*u,yk2-2.2*u);ctx.stroke();}
+    if(show)txt(ctx,"Engineer approves",X+2*r0+5*u,yk2,sz*0.92,ga>0?TEAL:LINE,0.35+0.6*ga);
+    var o=[];for(var j2=0;j2<6;j2++)o.push({x:x0,y:Y(1+j2)});return o;}
   this.draw=function(ctx,W,H,t){
     sim.modelFrac=L.aiX1+0.03;
     if(!init){sim.view(W,H);init=true;sim.pts.forEach(function(p){p.x=sim.modelX;p.y=0;p.z=0;});}
@@ -688,13 +737,42 @@ function Flow(d,seed,pal){
       var cw=dW*0.42,chh=dH*0.36;card(ctx,dX-dW/2+4*u,dY+dH+16*u,cw,chh,(idx+1)%4,0.55,u,idx+1);card(ctx,dX+dW/2-cw-4*u,dY+dH+16*u,cw,chh,(idx+2)%4,0.55,u,idx+2);
       card(ctx,dX-dW/2+4*u,dY-chh-16*u,cw,chh,(idx+3)%4,0.55,u,idx+3);card(ctx,dX+dW/2-cw-4*u,dY-chh-16*u,cw,chh,(idx+5)%4,0.55,u,idx+5);
       // AI layer: a neural network whose activity waves pass from inputs to outputs
-      var fx0=W*L.aiX0-10*u,fx1=W*L.aiX1+10*u,fy0=H*0.26,fy1=H*0.74;ctx.fillStyle=rgba(CREAM,0.035);ctx.strokeStyle=rgba(LINE,0.6);ctx.lineWidth=1*u;
+      var fx0=W*L.aiX0-10*u,fx1=W*L.aiX1+10*u,fy0=H*0.26,fy1=H*0.74,ins;
+      if(d.mid==="cosci")ins=cosci(ctx,fx0,H*0.25,fx1,H*0.78,t,I,u);
+      else if(d.mid==="control")ins=control(ctx,fx0,H*0.2,fx1,H*0.8,t,I,u);
+      else{
+      ctx.fillStyle=rgba(CREAM,0.035);ctx.strokeStyle=rgba(LINE,0.6);ctx.lineWidth=1*u;
       ctx.beginPath();if(ctx.roundRect)ctx.roundRect(fx0,fy0,fx1-fx0,fy1-fy0,10*u);else ctx.rect(fx0,fy0,fx1-fx0,fy1-fy0);ctx.fill();ctx.stroke();
       var fr=0.32+0.55*I,wv=(t*fr)%1.5*5-0.5;function act(c){return Math.exp(-Math.pow(wv-c,2)*1.6);}
       ctx.lineWidth=0.6*u;N.forEach(function(a,ia){N.forEach(function(b2,ib){if(b2.c!==a.c+1)return;var e=Math.min(act(a.c),act(b2.c))*W8[(ia*7+ib)%24];ctx.strokeStyle=rgba(e>0.2?GOLD:LINE,0.08+0.55*e);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b2.x,b2.y);ctx.stroke();});});
       N.forEach(function(n,k){var a=act(n.c)*W8[k%24];ctx.fillStyle=rgba(GOLD,0.12+0.8*a);ctx.strokeStyle=rgba(TEAL,0.95);ctx.lineWidth=1*u;ctx.beginPath();ctx.arc(n.x,n.y,(2.4+1.1*a)*u,0,2*PI);ctx.fill();ctx.stroke();});
       // data packets: records travel from the data layer into the network inputs
-      var ins=N.filter(function(n){return n.c===0;});
+      ins=N.filter(function(n){return n.c===0;});}
+      var big=W>=560,ls=Math.min(8.2*u,12.5);
+      if(d.mid==="control"){
+        eb(ctx,"2 Recorded",dX,H*0.115,ls,TEAL,0.95,big,"center");
+        eb(ctx,"1 Instrumented",W*0.97,railY+11*u,ls,TEAL,0.95,big,"right");}
+      if(d.mid==="cosci"){
+        // the whole loop sits inside the lab: nothing leaves it
+        var bx0=4*u,by0=4*u,bx1=W-4*u,by1=H-4*u;ctx.setLineDash&&ctx.setLineDash([7*u,5*u]);ctx.strokeStyle=rgba(TEAL,0.55);ctx.lineWidth=1.2*u;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx0,by0,bx1-bx0,by1-by0,12*u);else ctx.rect(bx0,by0,bx1-bx0,by1-by0);ctx.stroke();ctx.setLineDash&&ctx.setLineDash([]);
+        var lx=bx0+14*u,ly=by0+13*u;ctx.strokeStyle=rgba(TEAL,0.95);ctx.lineWidth=1.3*u;ctx.beginPath();ctx.arc(lx,ly-2.5*u,3*u,PI,2*PI);ctx.stroke();ctx.fillStyle=rgba(TEAL,0.95);ctx.fillRect(lx-4.5*u,ly-2.5*u,9*u,7*u);
+        eb(ctx,"Your lab · your data stays local",lx+9*u,ly+1*u,ls,TEAL,0.95,true);
+        eb(ctx,"Your past data counts",dX,H*0.14,ls,TEAL,0.95,big,"center");
+        // your own agents: tabs on the co-scientist, the active one changes, and one more can be added
+        var ax0=fx0,ax1=fx1,ay=H*0.205,ah=Math.min(15*u,H*0.06),gap=4*u,na=4,aw=(ax1-ax0-gap*(na-1))/na,act=Math.floor(t/(5.6/(0.8+0.6*I)))%3;
+        eb(ctx,"Build your own agents",(ax0+ax1)/2,ay-ah/2-8*u,ls,GOLD,0.95,big,"center");
+        for(var k=0;k<na;k++){var x=ax0+k*(aw+gap),on=k===act;
+          if(k===na-1){ctx.setLineDash&&ctx.setLineDash([2*u,2*u]);ctx.strokeStyle=rgba(LINE,0.8);ctx.lineWidth=1*u;ctx.strokeRect(x,ay-ah/2,aw,ah);ctx.setLineDash&&ctx.setLineDash([]);
+            ctx.beginPath();ctx.moveTo(x+aw/2-3.5*u,ay);ctx.lineTo(x+aw/2+3.5*u,ay);ctx.moveTo(x+aw/2,ay-3.5*u);ctx.lineTo(x+aw/2,ay+3.5*u);ctx.stroke();continue;}
+          ctx.fillStyle=rgba(on?GOLD:CREAM,on?0.16:0.04);ctx.strokeStyle=rgba(on?GOLD:LINE,on?0.95:0.6);ctx.lineWidth=(on?1.4:1)*u;ctx.beginPath();ctx.rect(x,ay-ah/2,aw,ah);ctx.fill();ctx.stroke();
+          var hx=x+aw/2,hs=Math.min(aw,ah)*0.32;ctx.strokeStyle=rgba(on?GOLD:LINE,0.95);ctx.lineWidth=1.1*u;ctx.strokeRect(hx-hs,ay-hs*0.75,hs*2,hs*1.5);
+          ctx.fillStyle=rgba(on?GOLD:LINE,0.95);ctx.fillRect(hx-hs*0.55,ay-hs*0.2,hs*0.3,hs*0.3);ctx.fillRect(hx+hs*0.25,ay-hs*0.2,hs*0.3,hs*0.3);
+          ctx.beginPath();ctx.moveTo(hx,ay-hs*0.75);ctx.lineTo(hx,ay-hs*1.15);ctx.stroke();}
+        // more accurate on your science: error falls as your own results come in
+        var gy0=H*0.815,gy1=H*0.885,gx0=fx0+4*u,gx1=fx1-4*u;
+        eb(ctx,"More accurate on your science",(fx0+fx1)/2,H*0.8-2*u,ls*0.92,LEAF,0.95,big,"center");
+        ctx.strokeStyle=rgba(LINE,0.7);ctx.lineWidth=1*u;ctx.beginPath();ctx.moveTo(gx0,gy0+4*u);ctx.lineTo(gx0,gy1);ctx.lineTo(gx1,gy1);ctx.stroke();
+        ctx.strokeStyle=rgba(LEAF,0.95);ctx.lineWidth=1.5*u;ctx.beginPath();var npt=Math.max(2,Math.round(4+26*I));for(var q=0;q<=npt;q++){var xq=q/30,acc=1-Math.exp(-xq*2.4)*0.85+0.03*Math.sin(q*2.1),xx2=gx0+(gx1-gx0)*xq,yy2=gy1-(gy1-gy0-4*u)*acc*0.95;if(q)ctx.lineTo(xx2,yy2);else ctx.moveTo(xx2,yy2);}ctx.stroke();}
       inP.forEach(function(p){var s=[dX+dW/2,dY+dH*(0.15+0.7*p.a)],e=ins[Math.floor(p.b*ins.length)],q=bez(s,[(s[0]+e.x)/2,s[1]],[e.x-4*u,e.y],p.u);
         var a=Math.min(1,p.u*5,(1-p.u)*5);ctx.fillStyle=rgba(CREAM,0.06*a);ctx.strokeStyle=rgba(COLS[(p.ty||0)%3],0.9*a);ctx.lineWidth=1*u;ctx.beginPath();ctx.rect(q[0]-5*u,q[1]-3.5*u,10*u,7*u);ctx.fill();ctx.stroke();
         ctx.fillStyle=rgba(COLS[(p.ty||0)%3],0.9*a);ctx.fillRect(q[0]-3*u,q[1]-1.5*u,6*u,1.2*u);ctx.fillRect(q[0]-3*u,q[1]+0.8*u,4*u,1.2*u);});
@@ -790,6 +868,43 @@ D.push({title:"Catalysts for green hydrogen",text:"Data from the catalyst, the l
     var L=[[before,surf],[after,surf],[fitShape(h2Lab(r,N),N,"sway",0.4),sway],[fitShape(h2Stack(r,N),N,"sway",0.4),sway],[fitShape(h2Farm(r,N),N,"sway",0.4),sway]];
     var hold=[3.6,4.4,5.2,5.2,6.0],seq=[["s",1.4]];hold.forEach(function(h,k){seq.push([k,h]);});seq.push(["s",1.4]);
     return {shapes:L.map(function(l){return l[0];}),seq:seq,rot:function(t,ph){return L[ph][1](t);}};}});
+
+/* 16. AI-native manufacturing: a lab setup, a pilot skid and production plants, each instrumented and feeding data back into one model */
+function flowList(r,N,L,hold){
+  var noH2=(typeof window!=="undefined"&&window.SITE&&window.SITE.showHydrogen===false);
+  if(noH2){hold=hold.filter(function(h,k){return L[k][3]!=="h2";});L=L.filter(function(l){return l[3]!=="h2";});}
+  var sh=L.map(function(l){return fitShape(l[1],N,l[0],0.4);}),rots=L.map(function(l){return l[2];});
+  var seq=[["s",1.4]];hold.forEach(function(h,k){seq.push([k,h]);});seq.push(["s",1.4]);
+  return {shapes:sh,seq:seq,rot:function(t,ph){return rots[ph](t);}};}
+D.push({title:"AI-native production lines",text:"Data from the lab, the pilot line and every plant flows into one model, which sets up the next run.",
+  N:900,flow:true,mid:"control",noText:true,accel:true,view:{cx:0.73,w:0.47,d:7,hk:0.72},
+  make:function(r,N){var sway=function(t){return [-0.35+Math.sin(t*0.45)*0.28,0.36];};
+    return flowList(r,N,[
+      ["sway",roboLab(r,N),sway],
+      ["sway",lfpPilot(r,N),sway],
+      ["sway",recyclePlant(r,N),sway],
+      ["sway",refinery(r,N),sway],
+      ["sway",h2Plant(r,N),sway,"h2"],
+      ["sway",kilnLine(r,N),sway],
+      ["sway",lfpPlant(r,N),sway]
+    ],[4.4,5.0,4.6,4.4,4.4,4.2,5.4]);}});
+
+/* 17. AI co-scientist: molecules, crystals, a protein and lab setups, with results from each going back into one model */
+D.push({title:"An AI co-scientist for every lab",text:"Results from molecules, crystals and lab setups flow into one model, which proposes the next experiment.",
+  N:900,flow:true,mid:"cosci",noText:true,accel:true,view:{cx:0.73,w:0.47,d:7,hk:0.72},
+  make:function(r,N){
+    function S(o){return {pts:sortX(fit(o.pts,N,r)),segs:o.segs,kind:o.kind};}
+    var sway=function(t){return [-0.35+Math.sin(t*0.45)*0.28,0.36];},spinA=function(t){return [t*0.4,0.32];};
+    return flowList(r,N,[
+      ["spin",S(citricAcid()),spinA],
+      ["sway",lfpLab(r,N),sway],
+      ["sway",S(olivine()),function(t){return [0.35+Math.sin(t*0.45)*0.35,0.3];}],
+      ["sway",gloveLab(r,N),sway],
+      ["sway",S(protein()),function(t){return [0.25+Math.sin(t*0.5)*0.55,0.28];}],
+      ["spin",S(perovskite()),function(t){return [t*0.3+0.4,0.4];},"h2"],
+      ["sway",roboLab(r,N),sway],
+      ["spin",S(graphiteLi()),function(t){return [t*0.35,0.38];}]
+    ],[3.6,5.0,3.6,4.2,3.4,3.2,4.6,3.4]);}});
 
 /* ---------- engine ---------- */
 function Sim(d,seed,pal){
