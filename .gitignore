@@ -1,0 +1,9 @@
+# Internal briefs and source archives (not part of the public site)
+*.pdf
+*.zip
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

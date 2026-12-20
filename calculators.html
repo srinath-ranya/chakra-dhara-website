@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings and emissions calculators · ChakraDhārā</title>
+<meta name="claude:search" content="A multi-page company website for ChakraDhārā Materials, an Indian startup doing AI-native and green production of critical materials for the energy transition. Visitors read about customizable AI co-scientists for academic and industrial labs, LFP direct recycling with its AI co-scientist, AI-native manufacturing, and savings and emissions calculators, and can get in touch. Sand, terracotta and sage colours on squared drawing paper, outlined boxes and a moving feedback-loop graphic of data, a neural network, materials and plants. Company site, startup homepage, deep-tech landing page.">
+<meta name="description" content="Calculators for lab savings, AI running cost, batch quality and lab emissions.">
+<meta property="og:title" content="Savings and emissions calculators · ChakraDhārā">
+<meta property="og:description" content="Calculators for lab savings, AI running cost, batch quality and lab emissions.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.chakradhara.com/assets/logo-512.png">
+<link rel="icon" href="assets/logo-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script>if(window.SITE&&window.SITE.showHydrogen===false){document.documentElement.classList.add("no-h2");}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="logo" src="assets/logo-128.png" width="42" height="42" alt="ChakraDhārā logo"><span>ChakraDhārā</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><div class="navgrp"><a href="manufacturing.html">AI-native manufacturing</a><div class="sub"><a href="lfp.html">LFP recycling</a><a href="catalysts.html" data-topic="hydrogen">Green H₂ catalysts</a></div></div><a href="ai-co-scientist.html">AI co-scientist</a></nav>
+  </div>
+</header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Calculators</div><h1>What would it save you?</h1><p class="lede">Four calculators for savings and emissions. The numbers already filled in are examples, not our results. Change them to your own.</p></div></section>
+<section>
+  <div class="wrap">
+    <nav class="jump" aria-label="Calculators on this page"><a href="#lab">Lab savings</a><a href="#ai">AI running cost</a><a href="#batch">Batch quality</a><a href="#labco2">Lab emissions</a></nav>
+    <p class="eyebrow">Savings</p>
+    <h2>Spend less on the way to a result</h2>
+    <div class="grid g2 calcs"><form class="calc card" id="lab" data-calc="lab" onsubmit="return false" aria-labelledby="lab-t">
+  <span class="tag t-green">Savings</span>
+  <h3 id="lab-t">Lab savings</h3>
+  <p>How many experiments could your lab skip if an AI co-scientist picked the most useful ones first?</p>
+  <div class="fields"><label class="fld"><span>Experiments per month</span><span class="inp"><input type="number" name="n" value="40" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Cost of one experiment (materials, instrument time, staff)</span><span class="inp"><input type="number" name="cost" value="15000" min="0" step="any" inputmode="decimal"><em>₹</em></span></label><label class="fld"><span>Time for one experiment</span><span class="inp"><input type="number" name="days" value="3" min="0" step="any" inputmode="decimal"><em>lab days</em></span></label><label class="fld"><span>Share of experiments you could skip</span><span class="inp"><input type="number" name="skip" value="25" min="0" step="any" inputmode="decimal"><em>%</em></span><small>Your estimate</small></label></div>
+  <dl class="results" aria-live="polite"><div class="res"><dt>Experiments skipped per year</dt><dd data-out="skipped">–</dd></div><div class="res"><dt>Saved per year</dt><dd data-out="rupees">–</dd></div><div class="res"><dt>Lab days freed per year</dt><dd data-out="labdays">–</dd></div></dl>
+  
+  <a class="more" href="mailto:srinath.ranya@chakradhara.com">Talk to us about your numbers →</a>
+</form><form class="calc card" id="ai" data-calc="ai" onsubmit="return false" aria-labelledby="ai-t">
+  <span class="tag t-green">Savings</span>
+  <h3 id="ai-t">AI running cost</h3>
+  <p>Running open-source models on your own computers, compared with paying a cloud AI service by use.</p>
+  <div class="fields"><label class="fld"><span>AI requests per month</span><span class="inp"><input type="number" name="q" value="20000" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Tokens per request (prompt and answer)</span><span class="inp"><input type="number" name="t" value="3000" min="0" step="1" inputmode="decimal"><em>tokens</em></span></label><label class="fld"><span>Cloud price per million tokens</span><span class="inp"><input type="number" name="p" value="250" min="0" step="any" inputmode="decimal"><em>₹</em></span><small>Check your provider's price</small></label><label class="fld"><span>Your own computer, purchase price</span><span class="inp"><input type="number" name="hw" value="600000" min="0" step="any" inputmode="decimal"><em>₹</em></span></label><label class="fld"><span>Years you will use it</span><span class="inp"><input type="number" name="yrs" value="4" min="0" step="any" inputmode="decimal"><em>years</em></span></label><label class="fld"><span>Power it draws while working</span><span class="inp"><input type="number" name="kw" value="0.6" min="0" step="any" inputmode="decimal"><em>kW</em></span></label><label class="fld"><span>Hours it works per month</span><span class="inp"><input type="number" name="hrs" value="300" min="0" step="any" inputmode="decimal"><em>hours</em></span></label><label class="fld"><span>Electricity price</span><span class="inp"><input type="number" name="tariff" value="9" min="0" step="any" inputmode="decimal"><em>₹ per kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
+  <dl class="results" aria-live="polite"><div class="res"><dt>Cloud service per month</dt><dd data-out="cloud">–</dd></div><div class="res"><dt>Your own computer per month</dt><dd data-out="local">–</dd></div><div class="res"><dt>Difference per year</dt><dd data-out="diff">–</dd></div><div class="res"><dt>CO₂ from running it yourself, per year</dt><dd data-out="co2">–</dd></div></dl>
+  
+  <a class="more" href="mailto:srinath.ranya@chakradhara.com">Talk to us about your numbers →</a>
+</form><form class="calc card" id="batch" data-calc="batch" onsubmit="return false" aria-labelledby="batch-t">
+  <span class="tag t-green">Savings</span>
+  <h3 id="batch-t">Batch quality</h3>
+  <p>What it is worth when fewer production batches fail their quality checks.</p>
+  <div class="fields"><label class="fld"><span>Batches per month</span><span class="inp"><input type="number" name="b" value="30" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Cost of one batch</span><span class="inp"><input type="number" name="c" value="50000" min="0" step="any" inputmode="decimal"><em>₹</em></span></label><label class="fld"><span>Batches failing today</span><span class="inp"><input type="number" name="f1" value="12" min="0" step="any" inputmode="decimal"><em>%</em></span></label><label class="fld"><span>Batches failing with AI help</span><span class="inp"><input type="number" name="f2" value="6" min="0" step="any" inputmode="decimal"><em>%</em></span><small>Your target</small></label><label class="fld"><span>Energy for one batch</span><span class="inp"><input type="number" name="e" value="150" min="0" step="any" inputmode="decimal"><em>kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
+  <dl class="results" aria-live="polite"><div class="res"><dt>Failed batches avoided per year</dt><dd data-out="saved">–</dd></div><div class="res"><dt>Saved per year</dt><dd data-out="rupees">–</dd></div><div class="res"><dt>CO₂ avoided per year</dt><dd data-out="co2">–</dd></div></dl>
+  
+  <a class="more" href="mailto:srinath.ranya@chakradhara.com">Talk to us about your numbers →</a>
+</form></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Emissions</p>
+    <h2>Cut emissions as you go</h2>
+    <div class="grid g2 calcs"><form class="calc card" id="labco2" data-calc="labco2" onsubmit="return false" aria-labelledby="labco2-t">
+  <span class="tag t-teal">Emissions</span>
+  <h3 id="labco2-t">Lab emissions avoided</h3>
+  <p>Every experiment you skip also saves the energy it would have used.</p>
+  <div class="fields"><label class="fld"><span>Experiments per month</span><span class="inp"><input type="number" name="n" value="40" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Share of experiments you could skip</span><span class="inp"><input type="number" name="skip" value="25" min="0" step="any" inputmode="decimal"><em>%</em></span><small>Your estimate</small></label><label class="fld"><span>Energy for one experiment (furnaces, instruments, fume hoods)</span><span class="inp"><input type="number" name="k" value="20" min="0" step="any" inputmode="decimal"><em>kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
+  <dl class="results" aria-live="polite"><div class="res"><dt>Energy saved per year</dt><dd data-out="kwh">–</dd></div><div class="res"><dt>CO₂ avoided per year</dt><dd data-out="co2">–</dd></div></dl>
+  
+  <a class="more" href="mailto:srinath.ranya@chakradhara.com">Talk to us about your numbers →</a>
+</form></div>
+    <p class="intro" style="margin-top:24px">The <a href="lfp.html#rec">recycled material calculator</a> is on the LFP recycling page<span data-topic="hydrogen">, and the <a href="catalysts.html#h2">hydrogen calculator</a> is on the green hydrogen catalysts page</span>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Where the default figures come from</p>
+    <h2>Sources</h2>
+    <ul class="clean">
+      <li><b>India grid emissions, 0.727 kg CO₂ per kWh.</b> Weighted average for 2023-24, adjusted for renewable energy, from the Central Electricity Authority's CO₂ Baseline Database, version 20.0, as reported by <a href="https://www.saurenergy.com/solar-energy-news/ceas-co2-baseline-database-impact-of-re-on-indian-grid-emissions-intensity">Saur Energy</a>.</li>
+      <li><b>Every other figure</b> is an example to show how the calculator works. Put in your own.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="deep visit">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Talk to us about your numbers</h2>
+    <p class="intro">Labs, investors and industry partners: we can go through these numbers with you.</p>
+    <div class="btns"><a class="btn primary" href="mailto:srinath.ranya@chakradhara.com">Talk to us</a></div>
+  </div>
+</section>
+<script>
+(function(){
+  var inr=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+  var n1=new Intl.NumberFormat('en-IN',{maximumFractionDigits:1});
+  var n2=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
+  function rs(x){return (x<0?'−':'')+'₹'+inr.format(Math.abs(x));}
+  function t(x){return n1.format(x/1000)+' t CO₂';}
+  function kg(x){return n2.format(x)+' kg CO₂';}
+  var F={
+    lab:function(v){var s=v.n*12*v.skip/100;return{skipped:inr.format(s),rupees:rs(s*v.cost),labdays:inr.format(s*v.days)};},
+    ai:function(v){var cloud=v.q*v.t/1e6*v.p;var local=(v.yrs>0?v.hw/(v.yrs*12):0)+v.kw*v.hrs*v.tariff;var d=(cloud-local)*12;
+      return{cloud:rs(cloud),local:rs(local),diff:(d>=0?rs(d)+' saved':rs(-d)+' more'),co2:t(v.kw*v.hrs*12*v.g)};},
+    batch:function(v){var s=v.b*12*(v.f1-v.f2)/100;return{saved:n1.format(s),rupees:rs(s*v.c),co2:t(s*v.e*v.g)};},
+    labco2:function(v){var e=v.n*12*v.skip/100*v.k;return{kwh:inr.format(e)+' kWh',co2:t(e*v.g)};},
+    h2:function(v){var ni=v.w*(1-v.r/100)*v.g;return{newi:kg(ni),std:(ni<=2?'Within the limit on electricity alone':'Above the limit: use more renewable power'),co2:t(v.m*(v.a-ni))};},
+    rec:function(v){var d=v.tons*1000*(v.v-v.rc);return{co2:t(d),pct:(v.v>0?n1.format((v.v-v.rc)/v.v*100)+'%':'–')};}
+  };
+  document.querySelectorAll('form.calc').forEach(function(f){
+    function run(){
+      var v={},ok=true;
+      f.querySelectorAll('input').forEach(function(i){var x=parseFloat(i.value);if(isNaN(x)||x<0){ok=false;}v[i.name]=x;});
+      var out=ok?F[f.dataset.calc](v):{};
+      f.querySelectorAll('[data-out]').forEach(function(d){d.textContent=ok?out[d.dataset.out]:'Check the numbers above';});
+    }
+    f.addEventListener('input',run);run();
+  });
+})();
+</script>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fb"><img class="logo" src="assets/logo-128.png" width="44" height="44" alt=""><div><b>ChakraDhārā Materials</b> · Bengaluru, India<br>AI-native &amp; green production of critical materials for the Energy Transition</div></div>
+    <div><a href="mailto:srinath.ranya@chakradhara.com">srinath.ranya@chakradhara.com</a><br>© 2026 ChakraDhārā Materials Pvt Ltd</div>
+  </div>
+</footer>
+</body>
+</html>
