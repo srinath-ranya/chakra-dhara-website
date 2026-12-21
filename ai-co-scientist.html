@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://chakradhara.goatcounter.com; connect-src 'self' https://chakradhara.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Customizable AI co-scientists for academia and industry · ChakraDhārā</title>
 <meta name="claude:search" content="A multi-page company website for ChakraDhārā Materials, an Indian startup doing AI-native and green production of critical materials for the energy transition. Visitors read about customizable AI co-scientists for academic and industrial labs, LFP direct recycling with its AI co-scientist, AI-native manufacturing, and savings and emissions calculators, and can get in touch. Sand, terracotta and sage colours on squared drawing paper, outlined boxes and a moving feedback-loop graphic of data, a neural network, materials and plants. Company site, startup homepage, deep-tech landing page.">
@@ -10,7 +11,9 @@
 <meta property="og:description" content="Customizable AI co-scientists for academic and industrial labs, built on open-source AI, run locally with data kept private, and learn from past experiments.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.chakradhara.com/assets/logo-512.png">
-<link rel="icon" href="assets/logo-64.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/logo-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/logo-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -22,6 +25,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img class="logo" src="assets/logo-128.png" width="42" height="42" alt="ChakraDhārā logo"><span>ChakraDhārā</span></a>
+    <a class="btn primary hcta" href="mailto:srinath.ranya@chakradhara.com">Talk to us</a>
     <button class="menu" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
     <nav class="nav" id="nav"><a href="index.html">Home</a><div class="navgrp"><a href="manufacturing.html">AI-native manufacturing</a><div class="sub"><a href="lfp.html">LFP recycling</a><a href="catalysts.html" data-topic="hydrogen">Green H₂ catalysts</a></div></div><a href="ai-co-scientist.html" aria-current="page">AI co-scientist</a></nav>
   </div>
@@ -112,9 +116,10 @@
 <footer>
   <div class="wrap">
     <div class="fb"><img class="logo" src="assets/logo-128.png" width="44" height="44" alt=""><div><b>ChakraDhārā Materials</b> · Bengaluru, India<br>AI-native &amp; green production of critical materials for the Energy Transition</div></div>
-    <div><a href="mailto:srinath.ranya@chakradhara.com">srinath.ranya@chakradhara.com</a><br>© 2026 ChakraDhārā Materials Pvt Ltd</div>
+    <div><a href="mailto:srinath.ranya@chakradhara.com">srinath.ranya@chakradhara.com</a><br><a href="privacy.html">Privacy</a> · © 2026 ChakraDhārā Materials Pvt Ltd</div>
   </div>
 </footer>
 <script src="assets/engine.js"></script>
+<script>if(/(^|\.)chakradhara\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://chakradhara.goatcounter.com/count");document.body.appendChild(g);}</script>
 </body>
 </html>
