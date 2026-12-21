@@ -650,6 +650,8 @@ function Flow(d,seed,pal){
   var L={deckX:0.105,deckW:0.15,aiX0:0.295,aiX1:0.425,top:0.07,rail:0.93};
   var layers=[6,9,11,9,6],W8=[];for(var i=0;i<24;i++)W8.push(0.35+0.65*r());
   var inP=[],fwP=[],rtP=[],nextIn=0,nextFw=0,sensT=[0,0,0,0,0,0];
+  // phases advance by speed x frame time, so a faster speed never jumps the phase; all reset when the shapes start over
+  var tmr={wave:0,cos:0,ctl:0,lp:0};
   this.state=sim.state;
   function it(){return sim.prog==null?0.25:0.25+0.75*sim.prog;}
   function bez(a,b,c,u){var v=1-u;return [v*v*a[0]+2*v*u*b[0]+u*u*c[0],v*v*a[1]+2*v*u*b[1]+u*u*c[1]];}
@@ -658,7 +660,9 @@ function Flow(d,seed,pal){
   function nodes(Wd,H){var o=[];layers.forEach(function(n,c){var x=Wd*(L.aiX0+(L.aiX1-L.aiX0)*c/(layers.length-1));for(var j=0;j<n;j++)o.push({c:c,x:x,y:H*(0.5+(j-(n-1)/2)*0.042)});});return o;}
   var lastT=0;
   this.step=function(t,dt,snap){sim.step(t,dt,snap);var I=it(),k;
-    if(snap){for(k=0;k<6;k++){inP.push({u:k/6,a:r(),b:r()});fwP.push({u:k/6});}return;}
+    if(snap){tmr.wave=0.3;tmr.cos=0.6;tmr.ctl=8.6;for(k=0;k<6;k++){inP.push({u:k/6,a:r(),b:r()});fwP.push({u:k/6});}return;}
+    var lp=sim.prog==null?0:sim.prog;if(lp<tmr.lp-0.5){tmr.wave=0;tmr.cos=0;tmr.ctl=0;sensT=[0,0,0,0,0,0];}tmr.lp=lp;
+    tmr.wave+=dt*(0.32+0.55*I);tmr.cos+=dt*(0.8+0.6*I)/5.6;tmr.ctl+=dt*(0.6+0.9*I)/1.15;
     nextIn-=dt;if(nextIn<=0){inP.push({u:0,a:r(),b:r(),ty:(r()*4)|0});nextIn=0.75/(0.6+1.6*I);}
     nextFw-=dt;if(nextFw<=0){fwP.push({u:0});nextFw=0.9/(0.6+1.4*I);}
     inP.forEach(function(p){p.u+=dt/1.6;});fwP.forEach(function(p){p.u+=dt/2.4;});rtP.forEach(function(p){p.u+=dt/3.2;});
@@ -676,7 +680,7 @@ function Flow(d,seed,pal){
   function cosci(ctx,x0,y0,x1,y1,t,I,u){var sy1=y1-16*u;frame(ctx,x0,y0,x1,sy1,u,8);
     ctx.strokeStyle=rgba(LINE,0.6);ctx.lineWidth=1*u;ctx.beginPath();ctx.moveTo((x0+x1)/2,sy1);ctx.lineTo((x0+x1)/2,y1-4*u);ctx.moveTo((x0+x1)/2-16*u,y1-4*u);ctx.lineTo((x0+x1)/2+16*u,y1-4*u);ctx.stroke();
     var pd=8*u,X=x0+pd,Wd=x1-x0-2*pd,lh=(sy1-y0-2*pd)/14,Y=function(k){return y0+pd+lh*(k+0.5);},show=(x1-x0)>110,sz=Math.min(8.6*u,lh*0.82);
-    var per=5.6/(0.8+0.6*I),ph=(t%per)/per,cyc=Math.floor(t/per),fade=ph>0.9?Math.max(0,1-(ph-0.9)/0.08):1;
+    var ph=tmr.cos%1,cyc=Math.floor(tmr.cos),fade=ph>0.9?Math.max(0,1-(ph-0.9)/0.08):1;
     function on(k){return Math.max(0,Math.min(1,(ph-0.03-k*0.038)/0.05))*fade;}
     function bar(k,x,w,col,al){var g=on(k);if(g<=0)return;ctx.fillStyle=rgba(col,al*g);ctx.fillRect(x,Y(k)-1.3*u,w*Math.min(1,g*1.4),2.6*u);}
     function label(k,str,col){var g=on(k);if(g<=0)return;if(show)txt(ctx,str,X,Y(k),sz,col,0.95*g);else{ctx.fillStyle=rgba(col,0.9*g);ctx.fillRect(X,Y(k)-1.5*u,Wd*0.35,3*u);}}
@@ -694,7 +698,7 @@ function Flow(d,seed,pal){
   function control(ctx,x0,y0,x1,y1,t,I,u){frame(ctx,x0,y0,x1,y1,u,4);
     var pd=8*u,X=x0+pd,Wd=x1-x0-2*pd,lh=(y1-y0-2*pd)/14,Y=function(k){return y0+pd+lh*(k+0.5);},show=(x1-x0)>110,sz=Math.min(8.6*u,lh*0.82);
     function label(k,str,col){if(show)txt(ctx,str,X,Y(k),sz,col,0.95);else{ctx.fillStyle=rgba(col,0.9);ctx.fillRect(X,Y(k)-1.5*u,Wd*0.35,3*u);}}
-    var per=1.15/(0.6+0.9*I),bt=t/per,n=Math.floor(bt),fr=bt-n;
+    var bt=tmr.ctl,n=Math.floor(bt),fr=bt-n;
     eb(ctx,"3 Twinned",X,Y(0),sz,TEAL,0.95,show);
     var cy0=Y(1)-lh*0.3,cy1=Y(6)+lh*0.3,cm=(cy0+cy1)/2,band=(cy1-cy0)*0.16;
     ctx.fillStyle=rgba(TEAL,0.12);ctx.fillRect(X,cm-band,Wd,band*2);
@@ -743,7 +747,7 @@ function Flow(d,seed,pal){
       else{
       ctx.fillStyle=rgba(CREAM,0.035);ctx.strokeStyle=rgba(LINE,0.6);ctx.lineWidth=1*u;
       ctx.beginPath();if(ctx.roundRect)ctx.roundRect(fx0,fy0,fx1-fx0,fy1-fy0,10*u);else ctx.rect(fx0,fy0,fx1-fx0,fy1-fy0);ctx.fill();ctx.stroke();
-      var fr=0.32+0.55*I,wv=(t*fr)%1.5*5-0.5;function act(c){return Math.exp(-Math.pow(wv-c,2)*1.6);}
+      var wv=tmr.wave%1.5*5-0.5;function act(c){return Math.exp(-Math.pow(wv-c,2)*1.6);}
       ctx.lineWidth=0.6*u;N.forEach(function(a,ia){N.forEach(function(b2,ib){if(b2.c!==a.c+1)return;var e=Math.min(act(a.c),act(b2.c))*W8[(ia*7+ib)%24];ctx.strokeStyle=rgba(e>0.2?GOLD:LINE,0.08+0.55*e);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b2.x,b2.y);ctx.stroke();});});
       N.forEach(function(n,k){var a=act(n.c)*W8[k%24];ctx.fillStyle=rgba(GOLD,0.12+0.8*a);ctx.strokeStyle=rgba(TEAL,0.95);ctx.lineWidth=1*u;ctx.beginPath();ctx.arc(n.x,n.y,(2.4+1.1*a)*u,0,2*PI);ctx.fill();ctx.stroke();});
       // data packets: records travel from the data layer into the network inputs
@@ -759,7 +763,7 @@ function Flow(d,seed,pal){
         eb(ctx,"Your lab · your data stays local",lx+9*u,ly+1*u,ls,TEAL,0.95,true);
         eb(ctx,"Your past data counts",dX,H*0.14,ls,TEAL,0.95,big,"center");
         // your own agents: tabs on the co-scientist, the active one changes, and one more can be added
-        var ax0=fx0,ax1=fx1,ay=H*0.205,ah=Math.min(15*u,H*0.06),gap=4*u,na=4,aw=(ax1-ax0-gap*(na-1))/na,act=Math.floor(t/(5.6/(0.8+0.6*I)))%3;
+        var ax0=fx0,ax1=fx1,ay=H*0.205,ah=Math.min(15*u,H*0.06),gap=4*u,na=4,aw=(ax1-ax0-gap*(na-1))/na,act=Math.floor(tmr.cos)%3;
         eb(ctx,"Build your own agents",(ax0+ax1)/2,ay-ah/2-8*u,ls,GOLD,0.95,big,"center");
         for(var k=0;k<na;k++){var x=ax0+k*(aw+gap),on=k===act;
           if(k===na-1){ctx.setLineDash&&ctx.setLineDash([2*u,2*u]);ctx.strokeStyle=rgba(LINE,0.8);ctx.lineWidth=1*u;ctx.strokeRect(x,ay-ah/2,aw,ah);ctx.setLineDash&&ctx.setLineDash([]);
