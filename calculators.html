@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://chakradhara.goatcounter.com; connect-src 'self' https://chakradhara.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Savings and emissions calculators · ChakraDhārā</title>
-<meta name="claude:search" content="A multi-page company website for ChakraDhārā Materials, an Indian startup doing AI-native and green production of critical materials for the energy transition. Visitors read about customizable AI co-scientists for academic and industrial labs, LFP direct recycling with its AI co-scientist, AI-native manufacturing, and savings and emissions calculators, and can get in touch. Sand, terracotta and sage colours on squared drawing paper, outlined boxes and a moving feedback-loop graphic of data, a neural network, materials and plants. Company site, startup homepage, deep-tech landing page.">
-<meta name="description" content="Calculators for lab savings, AI running cost, batch quality and lab emissions.">
-<meta property="og:title" content="Savings and emissions calculators · ChakraDhārā">
-<meta property="og:description" content="Calculators for lab savings, AI running cost, batch quality and lab emissions.">
+<title>Savings calculators · ChakraDhārā</title>
+<meta name="claude:search" content="A multi-page company website for ChakraDhārā Materials, an Indian startup doing AI-native and green production of critical materials for the energy transition. Visitors read about customizable AI co-scientists for academic and industrial labs, LFP direct recycling, AI-native manufacturing, and savings and emissions calculators, and can get in touch. Sand, terracotta and sage colours on squared drawing paper, outlined boxes and a moving feedback-loop graphic of data, a neural network, materials and plants. Company site, startup homepage, deep-tech landing page.">
+<meta name="description" content="Calculators for lab savings, AI running cost and batch quality.">
+<meta property="og:title" content="Savings calculators · ChakraDhārā">
+<meta property="og:description" content="Calculators for lab savings, AI running cost and batch quality.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.chakradhara.com/assets/logo-512.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -31,10 +31,10 @@
   </div>
 </header>
 <main>
-<section class="hero"><div class="wrap"><h1>What would it save you?</h1><p class="lede">The numbers filled in are examples, not our results. Use your own.</p></div></section>
+<section class="hero"><div class="wrap"><h1>What would it save you?</h1><p class="lede">Don't take our word for it. The numbers filled in are examples, not our results. Put in your own.</p></div></section>
 <section>
   <div class="wrap">
-    <nav class="jump" aria-label="Calculators on this page"><a href="#lab">Lab savings</a><a href="#ai">AI running cost</a><a href="#batch">Batch quality</a><a href="#labco2">Lab emissions</a></nav>
+    <nav class="jump" aria-label="Calculators on this page"><a href="#lab">Lab savings</a><a href="#ai">AI running cost</a><a href="#batch">Batch quality</a></nav>
     <p class="eyebrow">Savings</p>
     <h2>Spend less on the way to a result</h2>
     <div class="grid g2 calcs"><form class="calc card" id="lab" data-calc="lab" onsubmit="return false" aria-labelledby="lab-t">
@@ -48,7 +48,7 @@
 </form><form class="calc card" id="ai" data-calc="ai" onsubmit="return false" aria-labelledby="ai-t">
   <span class="tag t-green">Savings</span>
   <h3 id="ai-t">AI running cost</h3>
-  <p>Open-source models on your own computers, against a pay-per-use cloud service.</p>
+  <p>Small AI models on your own computers, against a pay-per-use cloud service.</p>
   <div class="fields"><label class="fld"><span>AI requests per month</span><span class="inp"><input type="number" name="q" value="20000" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Tokens per request (prompt and answer)</span><span class="inp"><input type="number" name="t" value="3000" min="0" step="1" inputmode="decimal"><em>tokens</em></span></label><label class="fld"><span>Cloud price per million tokens</span><span class="inp"><input type="number" name="p" value="250" min="0" step="any" inputmode="decimal"><em>₹</em></span><small>Check your provider's price</small></label><label class="fld"><span>Your own computer, purchase price</span><span class="inp"><input type="number" name="hw" value="600000" min="0" step="any" inputmode="decimal"><em>₹</em></span></label><label class="fld"><span>Years you will use it</span><span class="inp"><input type="number" name="yrs" value="4" min="0" step="any" inputmode="decimal"><em>years</em></span></label><label class="fld"><span>Power it draws while working</span><span class="inp"><input type="number" name="kw" value="0.6" min="0" step="any" inputmode="decimal"><em>kW</em></span></label><label class="fld"><span>Hours it works per month</span><span class="inp"><input type="number" name="hrs" value="300" min="0" step="any" inputmode="decimal"><em>hours</em></span></label><label class="fld"><span>Electricity price</span><span class="inp"><input type="number" name="tariff" value="9" min="0" step="any" inputmode="decimal"><em>₹ per kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
   <dl class="results" aria-live="polite"><div class="res"><dt>Cloud service per month</dt><dd data-out="cloud">–</dd></div><div class="res"><dt>Your own computer per month</dt><dd data-out="local">–</dd></div><div class="res"><dt>Difference per year</dt><dd data-out="diff">–</dd></div><div class="res"><dt>CO₂ from running it yourself, per year</dt><dd data-out="co2">–</dd></div></dl>
   
@@ -62,23 +62,6 @@
   
   <a class="more" href="mailto:srinath.ranya@chakradhara.com">Talk to us about your numbers →</a>
 </form></div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Emissions</p>
-    <h2>Cut emissions as you go</h2>
-    <div class="grid g2 calcs"><form class="calc card" id="labco2" data-calc="labco2" onsubmit="return false" aria-labelledby="labco2-t">
-  <span class="tag t-teal">Emissions</span>
-  <h3 id="labco2-t">Lab emissions avoided</h3>
-  <p>Every skipped experiment saves its energy.</p>
-  <div class="fields"><label class="fld"><span>Experiments per month</span><span class="inp"><input type="number" name="n" value="40" min="0" step="1" inputmode="decimal"><em>per month</em></span></label><label class="fld"><span>Share of experiments you could skip</span><span class="inp"><input type="number" name="skip" value="25" min="0" step="any" inputmode="decimal"><em>%</em></span><small>Your estimate</small></label><label class="fld"><span>Energy for one experiment (furnaces, instruments, fume hoods)</span><span class="inp"><input type="number" name="k" value="20" min="0" step="any" inputmode="decimal"><em>kWh</em></span></label><label class="fld"><span>Grid emissions</span><span class="inp"><input type="number" name="g" value="0.727" min="0" step="any" inputmode="decimal"><em>kg CO₂ per kWh</em></span><small>India average: 0.727</small></label></div>
-  <dl class="results" aria-live="polite"><div class="res"><dt>Energy saved per year</dt><dd data-out="kwh">–</dd></div><div class="res"><dt>CO₂ avoided per year</dt><dd data-out="co2">–</dd></div></dl>
-  
-  <a class="more" href="mailto:srinath.ranya@chakradhara.com">Talk to us about your numbers →</a>
-</form></div>
-    <p class="intro" style="margin-top:24px">The <a href="lfp.html#rec">recycled material calculator</a> is on the LFP recycling page<span data-topic="hydrogen">, and the <a href="catalysts.html#h2">hydrogen calculator</a> is on the green hydrogen catalysts page</span>.</p>
   </div>
 </section>
 

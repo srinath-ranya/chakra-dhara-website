@@ -344,6 +344,35 @@ function roboLab(r,N){var K=Kit(),T=0.35,G=0.75;
     for(var k3=0;k3<10;k3++)o.push([x-0.05+(k3%5)*0.025,-0.38-(k3>4?0.04:0),0,0.8,TEAL]);return o;}}];
   return plant(r,N,K,mov,[{pts:[[-0.8,-0.2,0.0],[-0.55,-0.2,0.0]],c:LEAF,w:0.3,sp:0.4}],[[-1.05,-0.25,0.25],[0.75,0.31,0.2],[-0.2,0.27,0.12],[-0.55,0.22,-0.1],[1.12,-0.2,0.3]]);}
 
+/* robotic line: packs on a conveyor watched by a camera, one robot takes them apart, a second sorts cells by chemistry into three bins, and cells are opened in a sealed box whose vapours go to a condenser */
+function robotLine(r,N){var K=Kit(),G=0.75,BY=0.22;K.floor(-1.45,1.45,-0.45,0.45,G);
+  [-0.14,0.14].forEach(function(z){K.line([-1.4,BY,z],[0.3,BY,z],0.05,0.75,TEAL);});
+  [-1.3,-0.75,-0.2,0.25].forEach(function(x){K.line([x,BY,-0.14],[x,G,-0.14],0.07,0.5,DIM);K.line([x,BY,0.14],[x,G,0.14],0.07,0.5,DIM);});
+  // camera on a post over the conveyor
+  K.line([-1.05,-0.45,-0.3],[-1.05,G,-0.3],0.06,0.6,DIM);K.line([-1.05,-0.45,-0.3],[-1.05,-0.45,0],0.05,0.7,DIM);K.box(-1.12,-0.98,-0.45,-0.36,-0.06,0.06,0.03,0.85,TEAL);K.ring([-1.05,-0.33,0],0.035,"xz",0.03,0.8,GOLD);
+  // two robot bases
+  var B1=[-0.45,0.02,-0.34],B2=[0.55,0.02,-0.3];[B1,B2].forEach(function(B){K.cylV(B[0],B[1],G,B[2],0.08,{rings:3,c:TEAL});});
+  // three bins for the cell chemistries
+  var bins=[[0.45,LEAF],[0.72,GOLD],[0.99,TEAL]];bins.forEach(function(b){K.box(b[0]-0.11,b[0]+0.11,0.42,G,0.12,0.36,0.04,0.8,b[1]);});
+  // sealed opening box with a duct to a condenser
+  K.box(1.1,1.44,-0.05,G,-0.3,0.05,0.05,0.85,GOLD);K.box(1.16,1.38,0.15,0.5,-0.22,-0.02,0.05,0.7,TEAL);
+  K.line([1.27,-0.05,-0.12],[1.27,-0.45,-0.12],0.04,0.7,DIM);K.cylV(1.27,-0.75,-0.45,-0.12,0.08,{rings:3,c:TEAL});
+  var duct=[[1.27,-0.05,-0.12],[1.27,-0.45,-0.12],[1.27,-0.72,-0.12]];
+  function arm(t,B,ph,aim){var th0=aim+0.55*Math.sin(t*0.9+ph),th1=-0.7+0.28*Math.sin(t*1.2+ph),th2=1.35+0.35*Math.sin(t*1.4+ph+1),J1=[B[0],B[1]-0.14,B[2]];
+    var d1=[Math.cos(th1)*Math.cos(th0),Math.sin(th1),Math.cos(th1)*Math.sin(th0)],J2=[J1[0]+0.36*d1[0],J1[1]+0.36*d1[1],J1[2]+0.36*d1[2]];
+    var a2=th1+th2,d2=[Math.cos(a2)*Math.cos(th0),Math.sin(a2),Math.cos(a2)*Math.sin(th0)],J3=[J2[0]+0.34*d2[0],J2[1]+0.34*d2[1],J2[2]+0.34*d2[2]],J4=[J3[0],J3[1]+0.1,J3[2]];
+    var o=[];function sg(a,b,n,c){for(var k=0;k<=n;k++){var f=k/n;o.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,1.05,c]);}}
+    sg(B,J1,3,TEAL);sg(J1,J2,10,TEAL);sg(J2,J3,9,TEAL);sg(J3,J4,3,GOLD);[J1,J2,J3].forEach(function(J){fib(8,0.04,J).forEach(function(p){o.push([p[0],p[1],p[2],0.9,GOLD]);});});
+    sg([J4[0]-0.03,J4[1],J4[2]],[J4[0]-0.03,J4[1]+0.05,J4[2]],2,GOLD);sg([J4[0]+0.03,J4[1],J4[2]],[J4[0]+0.03,J4[1]+0.05,J4[2]],2,GOLD);return o;}
+  var aN=arm(0,B1,0,PI/2).length;
+  function pack(x,o,c){var w=0.13,h=0.07,d=0.1,y=BY-0.02;[[-w,-d],[w,-d],[w,d],[-w,d]].forEach(function(q,k,A){var n=A[(k+1)%4];for(var i=0;i<4;i++){var f=i/4;o.push([x+q[0]+(n[0]-q[0])*f,y-h,q[1]+(n[1]-q[1])*f,0.9,c]);o.push([x+q[0]+(n[0]-q[0])*f,y,q[1]+(n[1]-q[1])*f,0.9,c]);}});}
+  var mov=[{n:aN,gen:function(t){return arm(t,B1,0,PI/2);}},{n:aN,gen:function(t){return arm(t,B2,1.7,PI/2);}},
+    {n:4*32,gen:function(t){var o=[];for(var k=0;k<4;k++){var u=(t*0.09+k/4)%1;pack(-1.3+u*1.5,o,u<0.45?GOLD:LEAF);}return o;}},
+    {n:3*6,gen:function(t){var o=[];for(var k=0;k<3;k++){var u=(t*0.35+k/3)%1,b=bins[k],a=[0.28,BY-0.05,0],e=[b[0],0.5,0.24],x=a[0]+(e[0]-a[0])*u,y=a[1]+(e[1]-a[1])*u-0.45*Math.sin(PI*u),z=a[2]+(e[2]-a[2])*u;
+      for(var j=0;j<6;j++)o.push([x+(j%2)*0.025,y+Math.floor(j/2)*0.025,z,0.9,b[1]]);}return o;}}];
+  var P=plant(r,N,K,mov,[{pts:duct,c:LEAF,w:1,sp:0.35,sz:0.8},{pts:[[0.99,0.42,0.24],[1.1,0.42,0.0],[1.2,0.42,-0.1]],c:TEAL,w:0.6,sp:0.25}],[[-1.05,-0.4,0],[-0.45,-0.2,-0.34],[0.55,-0.2,-0.3],[1.27,0.2,-0.12],[1.27,-0.6,-0.12]]);
+  P.robot=true;return P;}
+
 function gloveLab(r,N){var K=Kit(),G=0.75;
   K.box(-1.35,-0.2,-0.4,0.3,-0.3,0.3,0.055,0.9,TEAL);
   [-0.98,-0.58].forEach(function(x){K.ring([x,0.0,0.3],0.1,"xy",0.035,1,GOLD);for(var d=1;d<=4;d++)K.ring([x,0.02+d*0.01,0.3-d*0.06],0.085-d*0.006,"xy",0.04,0.75,LEAF);});
@@ -532,7 +561,7 @@ function fitShape(sh,N,mode,tilt){var P=[],i;if(sh.pts)P=sh.pts;else{for(i=0;i<N
     var w=mode==="spin"?rxz:Math.abs(x)*Math.cos(A)+Math.abs(z)*Math.sin(A);if(w>ex)ex=w;var h=Math.abs(y)*Math.cos(tilt)+(mode==="spin"?rxz:Math.abs(z))*Math.sin(tilt);if(h>ey)ey=h;});
   var k=Math.min(1.36/ex,0.92/ey);function T(p){return [(p[0]-c[0])*k,(p[1]-c[1])*k,(p[2]-c[2])*k,p[3],p[4]];}
   var o={};if(sh.pts)o.pts=sh.pts.map(T);if(sh.fn){var f=sh.fn;o.fn=function(i,t){return T(f(i,t));};}
-  if(sh.segs)o.segs=sh.segs.map(function(s){return [T(s[0]),T(s[1])];});if(sh.la)o.la=sh.la;o.kind=sh.kind||"none";if(sh.pol!=null)o.pol=sh.pol;if(sh.sensors)o.sensors=sh.sensors.map(T);if(sh.leads)o.leads=sh.leads.map(T);return o;}
+  if(sh.segs)o.segs=sh.segs.map(function(s){return [T(s[0]),T(s[1])];});if(sh.la)o.la=sh.la;o.kind=sh.kind||"none";if(sh.pol!=null)o.pol=sh.pol;if(sh.sensors)o.sensors=sh.sensors.map(T);if(sh.leads)o.leads=sh.leads.map(T);if(sh.robot)o.robot=true;return o;}
 
 
 /* ---------- materials from ChakraDhārā's own field ---------- */
@@ -822,6 +851,7 @@ function Flow(d,seed,pal){
       curve(0,LINE,0.8,true);curve((c.sh.pol||0)*Math.min(1,c.pt/2.2),GOLD,1,false);
       ctx.setLineDash&&ctx.setLineDash([2*u,4*u]);ctx.strokeStyle=rgba(TEAL,0.4*a4);ctx.beginPath();ctx.moveTo(bx4+bw4/2,by4+bh4);ctx.lineTo(bx4+bw4/2,railY);ctx.stroke();ctx.setLineDash&&ctx.setLineDash([]);
       emit(0,bx4+bw4/2,by4+bh4,1.3-0.6*it());}
+    if(d.mid==="control"&&c&&c.sh&&c.sh.robot&&c.f>0.25&&W>=560){var ra=0.95*Math.min(1,(c.f-0.25)/0.5),rs=Math.min(8.2*u,12.5);eb(ctx,"5 Robotic",W*0.97,H*0.15,rs,GOLD,ra,true,"right");eb(ctx,"Workers kept clear",W*0.97,H*0.15+rs*1.5,rs*0.9,TEAL,ra,true,"right");}
     rtP.forEach(function(p){var q=poly([[p.x,p.y],[p.x,railY],[dX,railY],[dX,dY+8*u]],p.u),a=Math.min(1,p.u*8,(1-p.u)*8);
       ctx.fillStyle=rgba(CREAM,0.08*a);ctx.strokeStyle=rgba(TEAL,a);ctx.lineWidth=1.2*u;ctx.beginPath();ctx.arc(q[0],q[1],4.2*u,0,2*PI);ctx.fill();ctx.stroke();
       ctx.beginPath();ctx.moveTo(q[0]-2.6*u,q[1]+0.5*u);ctx.lineTo(q[0]-1*u,q[1]-1.5*u);ctx.lineTo(q[0]+0.6*u,q[1]+1*u);ctx.lineTo(q[0]+2.6*u,q[1]-1.2*u);ctx.stroke();});
@@ -856,8 +886,8 @@ D.push({title:"LFP from lab to plant",text:"Data from the crystal, the lab bench
     var both=fitShape({pts:A.concat(B),segs:o.segs.concat(bsegs).concat(o.segs),kind:"mat"},N,"sway",0.4),ns=o.segs.length+bsegs.length;
     var spent={pts:both.pts.slice(0,N),segs:both.segs.slice(0,ns),kind:"mat"},fresh={pts:both.pts.slice(N),segs:both.segs.slice(ns),kind:"mat"};
     var sway=function(t){return [-0.35+Math.sin(t*0.45)*0.28,0.36];},xt=function(t){return [0.2+Math.sin(t*0.4)*0.22,0.25];};
-    var L=[[spent,xt],[fresh,xt],[fitShape(lfpLab(r,N),N,"sway",0.4),sway],[fitShape(lfpPilot(r,N),N,"sway",0.4),sway],[fitShape(lfpPlant(r,N),N,"sway",0.4),sway]];
-    var hold=[3.4,4.0,5.2,5.2,6.0],seq=[["s",1.4]];hold.forEach(function(h,k){seq.push([k,h]);});seq.push(["s",1.4]);
+    var L=[[spent,xt],[fresh,xt],[fitShape(lfpLab(r,N),N,"sway",0.4),sway],[fitShape(lfpPilot(r,N),N,"sway",0.4),sway],[fitShape(robotLine(r,N),N,"sway",0.4),sway],[fitShape(lfpPlant(r,N),N,"sway",0.4),sway]];
+    var hold=[3.4,4.0,5.2,5.2,5.6,6.0],seq=[["s",1.4]];hold.forEach(function(h,k){seq.push([k,h]);});seq.push(["s",1.4]);
     return {shapes:L.map(function(l){return l[0];}),seq:seq,rot:function(t,ph){return L[ph][1](t);}};}});
 
 /* 15. green hydrogen catalysts: a catalyst surface before and after improvement, a lab cell, a stack and a renewable plant, each feeding data back into one model */
@@ -886,12 +916,13 @@ D.push({title:"AI-native production lines",text:"Data from the lab, the pilot li
     return flowList(r,N,[
       ["sway",roboLab(r,N),sway],
       ["sway",lfpPilot(r,N),sway],
+      ["sway",robotLine(r,N),sway],
       ["sway",recyclePlant(r,N),sway],
       ["sway",refinery(r,N),sway],
       ["sway",h2Plant(r,N),sway,"h2"],
       ["sway",kilnLine(r,N),sway],
       ["sway",lfpPlant(r,N),sway]
-    ],[4.4,5.0,4.6,4.4,4.4,4.2,5.4]);}});
+    ],[4.4,5.0,5.6,4.6,4.4,4.4,4.2,5.4]);}});
 
 /* 17. AI co-scientist: molecules, crystals, a protein and lab setups, with results from each going back into one model */
 D.push({title:"An AI co-scientist for every lab",text:"Results from molecules, crystals and lab setups flow into one model, which proposes the next experiment.",
@@ -901,14 +932,13 @@ D.push({title:"An AI co-scientist for every lab",text:"Results from molecules, c
     var sway=function(t){return [-0.35+Math.sin(t*0.45)*0.28,0.36];},spinA=function(t){return [t*0.4,0.32];};
     return flowList(r,N,[
       ["spin",S(citricAcid()),spinA],
-      ["sway",lfpLab(r,N),sway],
       ["sway",S(olivine()),function(t){return [0.35+Math.sin(t*0.45)*0.35,0.3];}],
       ["sway",gloveLab(r,N),sway],
       ["sway",S(protein()),function(t){return [0.25+Math.sin(t*0.5)*0.55,0.28];}],
       ["spin",S(perovskite()),function(t){return [t*0.3+0.4,0.4];},"h2"],
       ["sway",roboLab(r,N),sway],
       ["spin",S(graphiteLi()),function(t){return [t*0.35,0.38];}]
-    ],[3.6,5.0,3.6,4.2,3.4,3.2,4.6,3.4]);}});
+    ],[3.6,3.6,4.2,3.4,3.2,4.6,3.4]);}});
 
 /* ---------- engine ---------- */
 function Sim(d,seed,pal){
